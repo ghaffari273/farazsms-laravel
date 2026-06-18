@@ -1,0 +1,44 @@
+{
+    "name": "farazsms/laravel",
+    "type": "library",
+    "description": "Laravel integration for FarazSMS · IranPayamak (فراز اس ام اس · ایران پیامک) — https://farazsms.com. Facade, config, and an SMS notification channel.",
+    "keywords": [
+        "farazsms",
+        "iranpayamak",
+        "laravel",
+        "sms",
+        "otp",
+        "pattern",
+        "notification"
+    ],
+    "homepage": "https://farazsms.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "FarazSMS",
+            "homepage": "https://farazsms.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.0",
+        "farazsms/php": "^1.0",
+        "illuminate/support": "^9.0|^10.0|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "FarazSMS\\Laravel\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "FarazSMS\\Laravel\\FarazSMSServiceProvider"
+            ],
+            "aliases": {
+                "Farazsms": "FarazSMS\\Laravel\\Facades\\Farazsms"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
