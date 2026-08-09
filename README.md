@@ -7,7 +7,16 @@
 
 Laravel integration for the FarazSMS · IranPayamak SMS platform. Ships a Facade, a publishable config file, and a notification channel for sending pattern (template) and simple text messages.
 
-Supports Laravel 9, 10, and 11 · PHP 8.0+.
+Supports Laravel 9, 10, 11, 12, and 13 · PHP 8.0+.
+
+> Composer resolves against the PHP you run: Laravel 9–11 needs PHP 8.0+/8.1+, Laravel 12 needs 8.2+, Laravel 13 needs 8.3+.
+
+### Upgrading to 1.1 from 1.0
+
+`FARAZSMS_BASE_URL` never actually took effect in 1.0 — the provider looked for a
+client method that does not exist, so every request went to the default endpoint.
+It works now. **If you have a stale `FARAZSMS_BASE_URL` in your `.env`, traffic will
+start going there.** Check that value before upgrading.
 
 ## Installation
 

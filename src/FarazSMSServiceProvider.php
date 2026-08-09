@@ -5,6 +5,9 @@
 namespace FarazSMS\Laravel;
 
 use FarazSMS\FarazSMS;
+use FarazSMS\Laravel\Notifications\FarazsmsChannel;
+use Illuminate\Notifications\ChannelManager;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 
 class FarazSMSServiceProvider extends ServiceProvider
@@ -21,16 +24,12 @@ class FarazSMSServiceProvider extends ServiceProvider
         $this->app->singleton(FarazSMS::class, function ($app) {
             $config = $app['config']['farazsms'];
 
-            $client = new FarazSMS($config['api_key'] ?? '');
-
-            // The base PHP client may expose an optional base URL override.
-            // Apply it only when configured and supported, so we stay
-            // compatible with older client versions.
-            if (! empty($config['base_url']) && method_exists($client, 'setBaseUrl')) {
-                $client->setBaseUrl($config['base_url']);
-            }
-
-            return $client;
+            // The client takes the base URL as its second constructor argument.
+            // Fall back to the client's own default when it is unset or empty.
+            return new FarazSMS(
+                $config['api_key'] ?? '',
+                ($config['base_url'] ?? null) ?: FarazSMS::BASE
+            );
         });
 
         // Convenient string alias used by the Facade.
@@ -47,5 +46,27 @@ class FarazSMSServiceProvider extends ServiceProvider
                 __DIR__ . '/../config/farazsms.php' => $this->app->configPath('farazsms.php'),
             ], 'farazsms-config');
         }
+
+        $this->registerNotificationChannel();
+    }
+
+    /**
+     * Register the "farazsms" notification channel so a notification's via()
+     * can return the channel name, the way the README documents it.
+     *
+     * Guarded by class_exists because illuminate/notifications is only a
+     * suggested dependency — apps that use the Facade alone must not pay for it.
+     */
+    protected function registerNotificationChannel(): void
+    {
+        if (! class_exists(ChannelManager::class)) {
+            return;
+        }
+
+        Notification::resolved(function (ChannelManager $manager) {
+            $manager->extend('farazsms', function ($app) {
+                return $app->make(FarazsmsChannel::class);
+            });
+        });
     }
 }
