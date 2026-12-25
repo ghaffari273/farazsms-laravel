@@ -1,13 +1,13 @@
 <?php
 
-// FarazSMS · IranPayamak (فراز اس ام اس · ایران پیامک) — https://farazsms.com
+// Faraz SMS (فراز اس ام اس) — https://farazsms.com
 
 namespace FarazSMS\Laravel\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
 /**
- * FarazSMS · IranPayamak Facade.
+ * Faraz SMS Facade.
  *
  * @method static mixed balance()
  * @method static mixed profile()

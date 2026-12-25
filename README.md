@@ -1,11 +1,11 @@
 # farazsms/laravel
 
-**FarazSMS · IranPayamak (فراز اس ام اس · ایران پیامک)**
+**Faraz SMS (فراز اس ام اس)**
 
 - https://farazsms.com
-- https://iranpayamak.com
+- https://docs.farazsms.com
 
-Laravel integration for the FarazSMS · IranPayamak SMS platform. Ships a Facade, a publishable config file, and a notification channel for sending pattern (template) and simple text messages.
+Laravel integration for the Faraz SMS platform. Ships a Facade, a publishable config file, and a notification channel for sending pattern (template) and simple text messages.
 
 Supports Laravel 9, 10, 11, 12, and 13 · PHP 8.0+.
 
@@ -43,6 +43,8 @@ FARAZSMS_BASE_URL=https://api.iranpayamak.com
 FARAZSMS_LINE=90008361
 ```
 
+The default base URL matches the REST server published in the [API reference](https://docs.farazsms.com).
+
 ## Facade usage
 
 ```php
@@ -57,6 +59,21 @@ Farazsms::sendPattern('verify-code', '09120000000', ['code' => '1234']);
 // Send a simple text message
 Farazsms::sendSimple('سلام دنیا', ['09120000000']);
 ```
+
+The facade forwards to the official PHP client. Bundled helpers:
+
+| Area | Methods |
+|------|---------|
+| Account | `balance()` · `profile()` · `lines()` |
+| Send | `sendPattern()` · `sendSimple()` · `sendVariable()` |
+| Patterns | `createPattern()` · `patterns()` |
+| Reports | `inbox()` · `sendRequests()` · `sendRequestItems()` |
+| Phonebook | `phonebooks()` · `addContact()` |
+| Reference | `provinces()` · `numberBanks()` |
+
+Anything else (tickets, orders, voice, LBS, …) is available through `Farazsms::request($method, $path, $body)`.
+
+API reference: [https://docs.farazsms.com](https://docs.farazsms.com)
 
 ## Notification channel
 
@@ -106,4 +123,4 @@ $user->notify(new VerifyCodeNotification('1234'));
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 FarazSMS.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Faraz SMS.
