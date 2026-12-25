@@ -27,7 +27,7 @@ return [
     |
     */
 
-    'base_url' => env('FARAZSMS_BASE_URL', 'https://api.iranpayamak.com'),
+    'base_url' => env('FARAZSMS_BASE_URL', 'https://api.farazsms.com'),
 
     /*
     |--------------------------------------------------------------------------

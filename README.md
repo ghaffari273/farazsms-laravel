@@ -39,7 +39,7 @@ Then set your API key in `.env`:
 ```dotenv
 FARAZSMS_API_KEY=your-api-key
 # Optional overrides:
-FARAZSMS_BASE_URL=https://api.iranpayamak.com
+FARAZSMS_BASE_URL=https://api.farazsms.com
 FARAZSMS_LINE=90008361
 ```
 
