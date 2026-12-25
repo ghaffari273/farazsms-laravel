@@ -1,6 +1,6 @@
 <?php
 
-// FarazSMS · IranPayamak (فراز اس ام اس · ایران پیامک) — https://farazsms.com
+// Faraz SMS (فراز اس ام اس) — https://farazsms.com
 
 namespace FarazSMS\Laravel\Notifications;
 
@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notification;
 use RuntimeException;
 
 /**
- * Laravel notification channel for FarazSMS · IranPayamak.
+ * Laravel notification channel for Faraz SMS.
  *
  * Register it implicitly by returning ['farazsms'] from a notification's
  * via() method. The notification must implement a toFarazsms($notifiable)

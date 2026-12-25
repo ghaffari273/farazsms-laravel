@@ -1,6 +1,6 @@
 <?php
 
-// FarazSMS · IranPayamak (فراز اس ام اس · ایران پیامک) — https://farazsms.com
+// Faraz SMS (فراز اس ام اس) — https://farazsms.com
 
 return [
 
@@ -9,8 +9,8 @@ return [
     | API Key
     |--------------------------------------------------------------------------
     |
-    | Your FarazSMS · IranPayamak API key. Grab it from your panel at
-    | https://farazsms.com or https://iranpayamak.com and place it in your
+    | Your Faraz SMS API key. Grab it from your panel at
+    | https://farazsms.com and place it in your
     | .env file as FARAZSMS_API_KEY.
     |
     */
